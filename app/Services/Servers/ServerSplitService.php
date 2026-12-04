@@ -22,7 +22,17 @@ class ServerSplitService
     public const RESOURCES = ['memory', 'disk', 'cpu'];
 
     /** The most parts that can be split off one server. */
-    public const MAX_CHILDREN = 8;
+    /** The most parts one server can be split into (the first one counted), 9 unless an admin changed it. */
+    public static function maxParts(): int
+    {
+        return max(2, min(100, (int) config('pterodactyl.split.max_parts', 9)));
+    }
+
+    /** The most servers that can be split off one server. */
+    public static function maxChildren(): int
+    {
+        return self::maxParts() - 1;
+    }
 
     public function __construct(
         private ServerCreationService $creationService,
@@ -84,8 +94,8 @@ class ServerSplitService
         if (!$this->splittable($root)) {
             throw new DisplayException('Only a server with a limit on memory, disk and CPU can be split, this one has no limit on one of them.');
         }
-        if ($root->children()->count() >= self::MAX_CHILDREN) {
-            throw new DisplayException('A server can be split into at most ' . (self::MAX_CHILDREN + 1) . ' parts.');
+        if ($root->children()->count() >= self::maxChildren()) {
+            throw new DisplayException('A server can be split into at most ' . self::maxParts() . ' parts.');
         }
 
         foreach (self::RESOURCES as $resource) {

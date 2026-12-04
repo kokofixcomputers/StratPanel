@@ -73,6 +73,8 @@ export interface PoolNumbers {
 export interface Pools {
     enabled: boolean;
     defaults: PoolNumbers;
+    // The most parts one server can be split into.
+    max_parts: number;
     own: number;
 }
 

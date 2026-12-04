@@ -237,6 +237,11 @@ return [
     | Whoever may create servers in the admin area is never limited by it.
     */
 
+    'split' => [
+        // How many parts one server can be split into, the server it was split from counted. Set under Admin > Settings > Resource pools.
+        'max_parts' => (int) env('PTERODACTYL_SPLIT_MAX_PARTS', 9),
+    ],
+
     'pools' => [
         'enabled' => (bool) env('PTERODACTYL_POOLS_ENABLED', false),
         'memory' => (int) env('PTERODACTYL_POOLS_MEMORY', 4096),

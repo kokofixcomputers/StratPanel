@@ -202,6 +202,7 @@ class SettingsController extends Controller
         return new JsonResponse($saved + [
             'enabled' => $this->pools->enabled(),
             'defaults' => $this->pools->defaults(),
+            'max_parts' => \Pterodactyl\Services\Servers\ServerSplitService::maxParts(),
         ] + [
             'own' => User::query()->where(function ($query) {
                 foreach (ResourcePool::RESOURCES as $resource) {
@@ -220,14 +221,18 @@ class SettingsController extends Controller
             'allocations' => 'required|integer|between:0,1000',
             'backups' => 'required|integer|between:0,10000',
             'databases' => 'required|integer|between:0,1000',
+            'max_parts' => 'sometimes|integer|between:2,100',
         ]);
+        $parts = $data['max_parts'] ?? \Pterodactyl\Services\Servers\ServerSplitService::maxParts();
+        unset($data['max_parts']);
+        $this->put('pterodactyl:split:max_parts', (string) $parts);
 
         $this->put('pterodactyl:pools:enabled', $this->flag($request, 'enabled'));
         foreach ($data as $key => $value) {
             $this->put('pterodactyl:pools:' . $key, (string) $value);
         }
 
-        return $this->pools(['enabled' => $request->boolean('enabled'), 'defaults' => array_map('intval', $data)]);
+        return $this->pools(['enabled' => $request->boolean('enabled'), 'defaults' => array_map('intval', $data), 'max_parts' => (int) $parts]);
     }
 
     // ---- curseforge ------------------------------------------------------------------------------------------------------

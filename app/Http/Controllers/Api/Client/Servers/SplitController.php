@@ -105,7 +105,7 @@ class SplitController extends ClientApiController
             'can_manage' => $user->id === $root->owner_id || $user->hasPermission('servers.update'),
             'splittable' => $this->split->splittable($root),
             'is_part' => (bool) $server->parent_server_id,
-            'max_parts' => ServerSplitService::MAX_CHILDREN + 1,
+            'max_parts' => ServerSplitService::maxParts(),
             'minimum' => array_intersect_key(ResourcePool::MINIMUM, array_flip(ServerSplitService::RESOURCES)),
             'total' => $this->split->total($root),
             'parts' => $this->split->family($root)->map(fn (Server $part) => [

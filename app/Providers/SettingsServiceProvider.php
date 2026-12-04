@@ -37,6 +37,7 @@ class SettingsServiceProvider extends ServiceProvider
         'pterodactyl:pools:allocations',
         'pterodactyl:pools:backups',
         'pterodactyl:pools:databases',
+        'pterodactyl:split:max_parts',
         'trash:retention_days',
         'auth:passkeys:enabled',
         'auth:registration:enabled',

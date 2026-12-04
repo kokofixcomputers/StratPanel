@@ -238,4 +238,20 @@ class SplitTest extends IntegrationTestCase
         $this->assertSame($server->name, $part['part_of']['name']);
         $this->assertSame(0, $part['parts']);
     }
+
+    public function testTheMostPartsAServerCanHaveIsASettingOfTheAdmin(): void
+    {
+        $user = User::factory()->create();
+        $server = $this->serverFor($user, 8192, 20480, 400, 6);
+        $this->actingAs($user);
+
+        config(['pterodactyl.split.max_parts' => 3]);
+        $this->postJson($this->url($server), ['name' => $this->n('A'), 'memory' => 512, 'disk' => 1024, 'cpu' => 50])->assertStatus(201);
+        $this->postJson($this->url($server), ['name' => $this->n('B'), 'memory' => 512, 'disk' => 1024, 'cpu' => 50])->assertStatus(201);
+        $this->postJson($this->url($server), ['name' => $this->n('C'), 'memory' => 512, 'disk' => 1024, 'cpu' => 50])->assertStatus(400)->assertJsonPath('errors.0.detail', fn ($d) => str_contains($d, 'at most 3'));
+        $this->getJson($this->url($server))->assertOk()->assertJsonPath('max_parts', 3);
+
+        config(['pterodactyl.split.max_parts' => 12]);
+        $this->postJson($this->url($server), ['name' => $this->n('D'), 'memory' => 512, 'disk' => 1024, 'cpu' => 50])->assertStatus(201);
+    }
 }

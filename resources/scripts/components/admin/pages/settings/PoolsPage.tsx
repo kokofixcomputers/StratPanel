@@ -17,6 +17,7 @@ interface Values {
     allocations: string;
     backups: string;
     databases: string;
+    max_parts: string;
 }
 
 const FIELDS: {
@@ -53,6 +54,7 @@ export default () => {
             allocations: String(d.defaults.allocations),
             backups: String(d.defaults.backups),
             databases: String(d.defaults.databases),
+            max_parts: String(d.max_parts),
         }),
         'Resource pool settings were saved.'
     );
@@ -103,6 +105,19 @@ export default () => {
                                     </Button>
                                 </div>
                             )}
+                        </SectionCard>
+                        <SectionCard icon={<ChartBarIcon className={'h-5 w-5'} />} title={'Server splitting'}>
+                            <TextField
+                                id={'split-max-parts'}
+                                type={'number'}
+                                label={'Most parts one server can be split into'}
+                                help={
+                                    'People split a server into parts that share its memory, disk and CPU (the Split tab). This is how many parts it can have in total, the original server counted: 9 means 8 can be split off. Between 2 and 100. Servers that already have more keep them. Saved with the button above.'
+                                }
+                                value={values.max_parts}
+                                disabled={!can}
+                                onChange={(value) => set({ max_parts: value })}
+                            />
                         </SectionCard>
                     </div>
                     <SectionCard icon={<InformationCircleIcon className={'h-5 w-5'} />} title={'Good to know'}>
