@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { NavLink, Route, Switch } from 'react-router-dom';
 import NavigationBar from '@/components/NavigationBar';
 import CreateServerContainer from '@/components/dashboard/CreateServerContainer';
@@ -11,7 +11,8 @@ import DashboardContainer from '@/components/dashboard/DashboardContainer';
 import { NotFound } from '@/components/elements/ScreenBlock';
 import TransitionRouter from '@/TransitionRouter';
 import SubNavigation from '@/components/elements/SubNavigation';
-import { useLocation } from 'react-router';
+import { useHistory, useLocation } from 'react-router';
+import { takeRealmsLink } from '@/lib/realmsLink';
 import Spinner from '@/components/elements/Spinner';
 import routes from '@/routers/routes';
 import AccountSidebar from '@/components/dashboard/AccountSidebar';
@@ -25,6 +26,13 @@ export default () => {
     // Outside of servers and of the account pages, a sidebar if the theme has one.
     const sidebarOn = useDashboardSidebarOn();
     const side = !isAccount && sidebarOn;
+    const history = useHistory();
+
+    // Back to approving a game, when the person had to sign in first.
+    useEffect(() => {
+        const link = takeRealmsLink();
+        if (link && location.pathname === '/') history.replace(link);
+    }, []);
 
     return (
         <>

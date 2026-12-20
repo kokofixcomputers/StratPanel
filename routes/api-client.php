@@ -41,6 +41,23 @@ Route::get('/self-service', [Client\SelfServiceController::class, 'index']);
 
 /*
 |--------------------------------------------------------------------------
+| Realms
+|--------------------------------------------------------------------------
+|
+| Endpoint: /api/client/realms
+|
+*/
+Route::prefix('/realms')->group(function () {
+    Route::get('/', [Client\RealmController::class, 'index']);
+    Route::get('/device/{code}', [Client\RealmController::class, 'device'])->where('code', '[A-Za-z0-9-]{8,16}')->middleware('throttle:20,1,realms-code');
+    Route::post('/device', [Client\RealmController::class, 'decide'])->middleware('throttle:20,1,realms-code');
+    Route::delete('/sessions/{session}', [Client\RealmController::class, 'revoke'])->whereNumber('session');
+    Route::put('/servers/{uuid}', [Client\RealmController::class, 'add'])->whereUuid('uuid');
+    Route::delete('/servers/{uuid}', [Client\RealmController::class, 'remove'])->whereUuid('uuid');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Boxes and the store
 |--------------------------------------------------------------------------
 |

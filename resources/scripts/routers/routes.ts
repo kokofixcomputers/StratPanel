@@ -25,6 +25,8 @@ import AccountApiContainer from '@/components/dashboard/AccountApiContainer';
 import AccountSSHContainer from '@/components/dashboard/ssh/AccountSSHContainer';
 import AccountProvidersContainer from '@/components/dashboard/signin/AccountProvidersContainer';
 import AccountPasskeysContainer from '@/components/dashboard/signin/AccountPasskeysContainer';
+import RealmsAccountContainer from '@/components/dashboard/realms/RealmsAccountContainer';
+import RealmsLinkContainer from '@/components/dashboard/realms/RealmsLinkContainer';
 import AccountResourcesContainer from '@/components/dashboard/AccountResourcesContainer';
 import ActivityLogContainer from '@/components/dashboard/activity/ActivityLogContainer';
 import ServerActivityLogContainer from '@/components/server/ServerActivityLogContainer';
@@ -68,6 +70,17 @@ export default {
             path: '/resources',
             name: 'Resources',
             component: AccountResourcesContainer,
+        },
+        {
+            path: '/realms',
+            name: 'Realms',
+            component: RealmsAccountContainer,
+            exact: true,
+        },
+        {
+            path: '/realms/link',
+            name: undefined,
+            component: RealmsLinkContainer,
         },
         {
             path: '/api',

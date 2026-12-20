@@ -363,6 +363,15 @@ api.get('/account/activity', (req, res) => res.json(paginated([])));
 api.get('/account/api-keys', (req, res) => res.json({ object: 'list', data: [] }));
 api.get('/account/ssh-keys', (req, res) => res.json({ object: 'list', data: [] }));
 api.get('/servers/:id', (req, res) => res.json({ object: 'server', attributes: serverAttrs(), meta: { is_server_owner: true, user_permissions: ['*'] } }));
+// Realms: which servers are in the menu, the signed in games the ones a game waits to be let in with.
+const mockRealms = { servers: [], sessions: [{ id: 1, name: 'Minecraft 26.4 on PC', ip: '203.0.113.20', created_at: now(), last_used_at: now() }] };
+api.get('/realms', (req, res) => res.json({ servers: mockRealms.servers, sessions: mockRealms.sessions }));
+api.put('/realms/servers/:uuid', (req, res) => { mockRealms.servers.push(req.params.uuid); res.status(204).end(); });
+api.delete('/realms/servers/:uuid', (req, res) => { mockRealms.servers = mockRealms.servers.filter((u) => u !== req.params.uuid); res.status(204).end(); });
+api.get('/realms/device/:code', (req, res) => res.json({ client: 'Minecraft 26.4 on PC', ip: '203.0.113.20' }));
+api.post('/realms/device', (req, res) => res.status(204).end());
+api.delete('/realms/sessions/:id', (req, res) => { mockRealms.sessions = []; res.status(204).end(); });
+
 api.get('/servers/:id/websocket', (req, res) => res.json({ data: { token: 'preview-token', socket: `ws://localhost:${PORT}/ws` } }));
 api.get('/servers/:id/resources', (req, res) => res.json({ object: 'stats', attributes: { current_state: /^c\d/.test(req.params.id) ? 'running' : state.status, is_suspended: false, resources: { memory_bytes: 0, cpu_absolute: 0, disk_bytes: 201457664, network_rx_bytes: 0, network_tx_bytes: 0, uptime: 0 } } }));
 api.get('/servers/:id/activity', (req, res) => res.json(paginated([])));

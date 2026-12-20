@@ -13,6 +13,7 @@ import GreyRowBox from '@/components/elements/GreyRowBox';
 import Spinner from '@/components/elements/Spinner';
 import Sensitive from '@/components/elements/Sensitive';
 import styled from 'styled-components/macro';
+import RealmButton from '@/components/dashboard/realms/RealmButton';
 import useServerSoftware from '@/components/dashboard/useServerSoftware';
 import { iconFor, SoftwareType } from '@/lib/mcjars';
 import sendPowerAction, { PowerSignal } from '@/api/server/sendPowerAction';
@@ -507,6 +508,7 @@ export default ({
                                     )}
                                 </button>
                                 <FolderMenu organizer={organizer} name={server.name} />
+                                <RealmButton server={server} />
                             </>
                         )}
                     </div>

@@ -69,6 +69,9 @@ return [
             'minecraft-linked' => 'Linked the Minecraft account :username',
             'minecraft-unlinked' => 'Unlinked the Minecraft account',
         ],
+        'realms' => [
+            'sign-in' => 'Signed a game in to Realms',
+        ],
         'store' => [
             'checkout' => 'Started paying for :package with :provider',
         ],

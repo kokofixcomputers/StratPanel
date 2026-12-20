@@ -85,6 +85,11 @@ class RouteServiceProvider extends ServiceProvider
                 ->prefix('/api/store')
                 ->group(base_path('routes/api-store.php'));
 
+            // The Realms mod. It has its own tokens (see RealmSession), so it is outside of the groups that need a session or an API key.
+            Route::middleware(\Illuminate\Routing\Middleware\SubstituteBindings::class)
+                ->prefix('/api/realms')
+                ->group(base_path('routes/api-realms.php'));
+
             Route::middleware('daemon')
                 ->prefix('/api/remote')
                 ->scopeBindings()
